@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📱 Download - RideRequest Apps</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    .download-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e8f0fe 100%);
+      padding: 40px 20px;
+    }
+
+    .download-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .download-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .download-header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1a2b4a;
+      margin: 16px 0 8px;
+    }
+
+    .download-header p {
+      color: #6a8aa0;
+      font-size: 1.1rem;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .download-card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 2px solid #e9edf2;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .download-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .download-card.customer-card:hover { border-color: #2a7de1; }
+    .download-card.driver-card:hover { border-color: #0f7b3a; }
+    .download-card.admin-card:hover { border-color: #b13a3a; }
+
+    .download-icon {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+    }
+
+    .download-card.customer-card .download-icon { color: #2a7de1; }
+    .download-card.driver-card .download-icon { color: #0f7b3a; }
+    .download-card.admin-card .download-icon { color: #b13a3a; }
+
+    .download-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a2b4a;
+      margin-bottom: 8px;
+    }
+
+    .download-card p {
+      color: #6a8aa0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .download-features {
+      text-align: left;
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .download-features li {
+      padding: 6px 0;
+      color: #2b4b66;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .download-features li i {
+      color: #2a7de1;
+      width: 20px;
+    }
+
+    .download-card.customer-card .download-features li i { color: #2a7de1; }
+    .download-card.driver-card .download-features li i { color: #0f7b3a; }
+    .download-card.admin-card .download-features li i { color: #b13a3a; }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .btn-customer { background: linear-gradient(135deg, #2a7de1, #1a5fb4); }
+    .btn-driver { background: linear-gradient(135deg, #0f7b3a, #0c622e); }
+    .btn-admin { background: linear-gradient(135deg, #b13a3a, #912e2e); }
+
+    .btn-download i { font-size: 1.1rem; }
+
+    .back-home {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .back-home a {
+      color: #2a7de1;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-home a:hover { text-decoration: underline; }
+
+    .app-version {
+      font-size: 0.75rem;
+      color: #6a8aa0;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .download-header h1 { font-size: 2rem; }
+      .download-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="download-page">
+    <div class="download-container">
+      <!-- Header -->
+      <div class="download-header">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px;">
+          <svg viewBox="0 0 24 24" width="50" height="50">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2a7de1;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1a2b4a;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#logoGrad)"/>
+            <text x="12" y="17" text-anchor="middle" font-size="14" font-weight="bold" fill="white" font-family="Arial">R</text>
+          </svg>
+          <h1 style="font-size: 2.5rem; font-weight: 800; color: #1a2b4a; margin: 0;">
+            Ride<span style="color: #2a7de1;">Request</span>
+          </h1>
+        </div>
+        <p>Download the app for your role and start using RideRequest today!</p>
+      </div>
+
+      <!-- Download Grid -->
+      <div class="download-grid">
+        <!-- Customer App -->
+        <div class="download-card customer-card">
+          <div class="download-icon"><i class="fas fa-user"></i></div>
+          <h3>Customer App</h3>
+          <p>Book rides, track drivers, and travel safely across Kenya</p>
+          <ul class="download-features">
+            <li><i class="fas fa-check-circle"></i> Request rides instantly</li>
+            <li><i class="fas fa-check-circle"></i> Choose from available cars</li>
+            <li><i class="fas fa-check-circle"></i> Track your ride in real-time</li>
+            <li><i class="fas fa-check-circle"></i> View ride history</li>
+          </ul>
+          <a href="customer.html" class="btn-download btn-customer" download>
+            <i class="fas fa-download"></i> Download Customer App
+          </a>
+          <div class="app-version">Version 2.0.0 · 4.2 MB</div>
+        </div>
+
+        <!-- Driver App -->
+        <div class="download-card driver-card">
+          <div class="download-icon"><i class="fas fa-id-card"></i></div>
+          <h3>Driver App</h3>
+          <p>Register your car, accept rides, and earn money on your terms</p>
+          <ul class="download-features">
+            <li><i class="fas fa-check-circle"></i> Register as a driver</li>
+            <li><i class="fas fa-check-circle"></i> Accept ride requests</li>
+            <li><i class="fas fa-check-circle"></i> Track your earnings</li>
+            <li><i class="fas fa-check-circle"></i> View ride history</li>
+          </ul>
+          <a href="driver.html" class="btn-download btn-driver" download>
+            <i class="fas fa-download"></i> Download Driver App
+          </a>
+          <div class="app-version">Version 2.0.0 · 4.8 MB</div>
+        </div>
+
+        <!-- Admin App -->
+        <div class="download-card admin-card">
+          <div class="download-icon"><i class="fas fa-user-cog"></i></div>
+          <h3>Admin App</h3>
+          <p>Manage drivers, track rides, and monitor platform activity</p>
+          <ul class="download-features">
+            <li><i class="fas fa-check-circle"></i> Add and manage drivers</li>
+            <li><i class="fas fa-check-circle"></i> Monitor all rides</li>
+            <li><i class="fas fa-check-circle"></i> View platform statistics</li>
+            <li><i class="fas fa-check-circle"></i> Track activity log</li>
+          </ul>
+          <a href="admin.html" class="btn-download btn-admin" download>
+            <i class="fas fa-download"></i> Download Admin App
+          </a>
+          <div class="app-version">Version 2.0.0 · 4.5 MB</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 32px 0;">
+        <div style="background: white; padding: 20px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+          <div style="font-size: 2rem; font-weight: 800; color: #2a7de1;">10K+</div>
+          <div style="color: #6a8aa0; font-size: 0.85rem;">Rides Completed</div>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+          <div style="font-size: 2rem; font-weight: 800; color: #0f7b3a;">4.8⭐</div>
+          <div style="color: #6a8aa0; font-size: 0.85rem;">Average Rating</div>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+          <div style="font-size: 2rem; font-weight: 800; color: #b13a3a;">500+</div>
+          <div style="color: #6a8aa0; font-size: 0.85rem;">Active Drivers</div>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+          <div style="font-size: 2rem; font-weight: 800; color: #ffa000;">47</div>
+          <div style="color: #6a8aa0; font-size: 0.85rem;">Counties Covered</div>
+        </div>
+      </div>
+
+      <!-- Back Home -->
+      <div class="back-home">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

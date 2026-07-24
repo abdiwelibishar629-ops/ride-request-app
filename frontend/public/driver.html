@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚗 RideRequest - Driver</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics-compat.js"></script>
+  
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLBWci1D2lFMjLISXM2JrFtUuNlkWoXP4",
+      authDomain: "riderequestapp-cf974.firebaseapp.com",
+      projectId: "riderequestapp-cf974",
+      storageBucket: "riderequestapp-cf974.firebasestorage.app",
+      messagingSenderId: "869563056321",
+      appId: "1:869563056321:web:a168eafa69a20eb6a91440",
+      measurementId: "G-0DL6DK4JTS"
+    };
+    
+    firebase.initializeApp(firebaseConfig);
+    firebase.analytics();
+    
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    window.auth = auth;
+    window.db = db;
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Premium Navbar -->
+    <nav class="navbar premium-nav driver-nav">
+      <div class="nav-brand">
+        <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+          <svg viewBox="0 0 24 24" width="36" height="36">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2a7de1;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1a2b4a;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#logoGrad)"/>
+            <text x="12" y="17" text-anchor="middle" font-size="14" font-weight="bold" fill="white" font-family="Arial">R</text>
+          </svg>
+          <span class="brand-text">Ride<span style="color: #2a7de1;">Request</span></span>
+        </a>
+        <span class="role-badge driver-badge"><i class="fas fa-id-card"></i> Driver</span>
+      </div>
+      <div id="userStatus" class="user-status premium-status">
+        <span class="status-dot offline"></span>
+        <span>Not signed in</span>
+      </div>
+    </nav>
+
+    <!-- Sign In Section -->
+    <div id="signInSection" class="signin-container">
+      <div class="signin-card premium-card driver-signin">
+        <div class="signin-header">
+          <div class="signin-avatar driver-avatar"><i class="fas fa-id-card"></i></div>
+          <h2>Driver Registration</h2>
+          <p>Sign in or register to start earning</p>
+        </div>
+        <div class="signin-body">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Full Name</label>
+            <input type="text" id="driverName" value="John Driver">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="driverEmail" value="driver@example.com">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> Phone (Kenya)</label>
+            <input type="tel" id="driverPhone" value="+254711234567">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <input type="password" id="driverPassword" value="driver123">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-passport"></i> License Photo URL</label>
+            <input type="text" id="licensePhoto" value="https://via.placeholder.com/200">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-car"></i> Car Category</label>
+            <select id="carCategory">
+              <option value="Sedan">Sedan</option>
+              <option value="SUV" selected>SUV</option>
+              <option value="Minivan">Minivan</option>
+              <option value="Luxury">Luxury</option>
+              <option value="Electric">Electric</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-car-side"></i> Car Model</label>
+            <input type="text" id="carModel" value="Toyota Land Cruiser">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-palette"></i> Car Color</label>
+            <input type="text" id="carColor" value="White">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-id-card"></i> Plate Number</label>
+            <input type="text" id="plateNumber" value="KCA 123X">
+          </div>
+          <button class="btn-signin driver-btn" id="driverSignIn">
+            <i class="fas fa-user-plus"></i> Register / Sign In
+          </button>
+          <div id="driverStatus" class="status-message">Enter your details to sign in</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display: none;">
+      <!-- Premium Welcome Banner -->
+      <div class="welcome-banner driver-banner">
+        <div class="welcome-content">
+          <div>
+            <div class="welcome-greeting">
+              <span class="wave-emoji">🚗</span>
+              <h2>Welcome, <span id="driverNameDisplay">Driver</span>!</h2>
+            </div>
+            <p><i class="fas fa-money-bill-wave"></i> Start accepting rides and earning money</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="btn-glass" id="signOut">
+              <i class="fas fa-sign-out-alt"></i> Sign Out
+            </button>
+          </div>
+        </div>
+        <div class="banner-stats">
+          <div class="banner-stat">
+            <span class="stat-number" id="totalEarnings">KES 0</span>
+            <span class="stat-label">Total Earnings</span>
+          </div>
+          <div class="banner-stat">
+            <span class="stat-number" id="totalRidesDriver">0</span>
+            <span class="stat-label">Total Rides</span>
+          </div>
+          <div class="banner-stat">
+            <span class="stat-number" id="driverRating">⭐ 4.8</span>
+            <span class="stat-label">Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Driver Info -->
+        <div class="dashboard-card driver-info-card glass-card">
+          <div class="card-header-flex">
+            <div class="card-icon"><i class="fas fa-tachometer-alt"></i></div>
+            <h3>My Dashboard</h3>
+          </div>
+          <div class="card-body">
+            <div id="driverInfo" class="driver-info"></div>
+          </div>
+        </div>
+
+        <!-- Available Rides -->
+        <div class="dashboard-card available-rides-card glass-card">
+          <div class="card-header-flex">
+            <div class="card-icon"><i class="fas fa-flag-checkered"></i></div>
+            <h3>Available Rides</h3>
+            <span id="pendingRideCount" class="count-badge pulse">0</span>
+          </div>
+          <div class="card-body">
+            <div id="availableRides" class="ride-list">
+              <p class="text-muted">No pending rides</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assigned Rides -->
+      <div class="dashboard-card assigned-rides-card glass-card">
+        <div class="card-header-flex">
+          <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+          <h3>My Assigned Rides</h3>
+          <span class="count-badge" style="background: #0f7b3a;">Active</span>
+        </div>
+        <div class="card-body">
+          <div id="myAssignedRides" class="ride-list">
+            <p class="text-muted">No assigned rides</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ride History -->
+      <div class="dashboard-card history-card glass-card">
+        <div class="card-header-flex">
+          <div class="card-icon"><i class="fas fa-history"></i></div>
+          <h3>Ride History</h3>
+        </div>
+        <div class="card-body">
+          <div id="driverRideHistory" class="ride-list">
+            <p class="text-muted">No rides yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/driver.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚗 RideRequest - Customer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-analytics-compat.js"></script>
+  
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLBWci1D2lFMjLISXM2JrFtUuNlkWoXP4",
+      authDomain: "riderequestapp-cf974.firebaseapp.com",
+      projectId: "riderequestapp-cf974",
+      storageBucket: "riderequestapp-cf974.firebasestorage.app",
+      messagingSenderId: "869563056321",
+      appId: "1:869563056321:web:a168eafa69a20eb6a91440",
+      measurementId: "G-0DL6DK4JTS"
+    };
+    
+    firebase.initializeApp(firebaseConfig);
+    firebase.analytics();
+    
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    window.auth = auth;
+    window.db = db;
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Premium Navbar -->
+    <nav class="navbar premium-nav customer-nav">
+      <div class="nav-brand">
+        <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+          <svg viewBox="0 0 24 24" width="36" height="36">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2a7de1;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1a2b4a;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#logoGrad)"/>
+            <text x="12" y="17" text-anchor="middle" font-size="14" font-weight="bold" fill="white" font-family="Arial">R</text>
+          </svg>
+          <span class="brand-text">Ride<span style="color: #2a7de1;">Request</span></span>
+        </a>
+        <span class="role-badge customer-badge"><i class="fas fa-user"></i> Customer</span>
+      </div>
+      <div id="userStatus" class="user-status premium-status">
+        <span class="status-dot offline"></span>
+        <span>Not signed in</span>
+      </div>
+    </nav>
+
+    <!-- Sign In Section -->
+    <div id="signInSection" class="signin-container">
+      <div class="signin-card premium-card customer-signin">
+        <div class="signin-header">
+          <div class="signin-avatar"><i class="fas fa-user-circle"></i></div>
+          <h2>Welcome Back!</h2>
+          <p>Sign in to book your ride</p>
+          <div style="margin-top: 8px; font-size: 0.8rem; color: #6a8aa0;">
+            <i class="fas fa-info-circle"></i> New users will be registered automatically
+          </div>
+        </div>
+        <div class="signin-body">
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="custEmail" placeholder="Enter your email">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> Phone (Kenya)</label>
+            <input type="tel" id="custPhone" placeholder="+254 700 123 456">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <input type="password" id="custPassword" placeholder="Enter password (min 6 characters)">
+            <div style="font-size: 0.7rem; color: #6a8aa0; margin-top: 4px;">
+              <i class="fas fa-info-circle"></i> Password must be at least 6 characters
+            </div>
+          </div>
+          <button class="btn-signin customer-btn" id="custSignIn">
+            <i class="fas fa-sign-in-alt"></i> Sign In / Sign Up
+          </button>
+          <div id="custStatus" class="status-message">Enter your details to sign in</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display: none;">
+      <!-- Premium Welcome Banner -->
+      <div class="welcome-banner customer-banner">
+        <div class="welcome-content">
+          <div>
+            <div class="welcome-greeting">
+              <span class="wave-emoji">👋</span>
+              <h2>Welcome, <span id="customerName">Customer</span>!</h2>
+            </div>
+            <p><i class="fas fa-map-pin"></i> Where would you like to go today?</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="btn-glass" id="signOut">
+              <i class="fas fa-sign-out-alt"></i> Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="dashboard-grid">
+        <!-- Request Ride Card -->
+        <div class="dashboard-card ride-card glass-card">
+          <div class="card-header-flex">
+            <div class="card-icon"><i class="fas fa-taxi"></i></div>
+            <h3>Request a Ride</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label><i class="fas fa-map-pin"></i> Pickup Location</label>
+              <div class="input-with-icon">
+                <i class="fas fa-location-dot"></i>
+                <input type="text" id="pickup" value="Nairobi CBD" placeholder="Enter pickup address">
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-flag-checkered"></i> Dropoff Location</label>
+              <div class="input-with-icon">
+                <i class="fas fa-flag"></i>
+                <input type="text" id="dropoff" value="JKIA Airport" placeholder="Enter dropoff address">
+              </div>
+            </div>
+            <button class="btn-primary-gradient pulse-btn" id="requestRide">
+              <i class="fas fa-search"></i> Find Available Cars
+            </button>
+            <div id="rideStatus" class="status-message">Enter pickup and dropoff</div>
+          </div>
+        </div>
+
+        <!-- Available Cars -->
+        <div class="dashboard-card cars-card glass-card">
+          <div class="card-header-flex">
+            <div class="card-icon"><i class="fas fa-car"></i></div>
+            <h3>Available Cars</h3>
+            <span id="carCount" class="count-badge pulse">0</span>
+          </div>
+          <div class="card-body">
+            <div id="availableCars">
+              <p class="text-muted">Request a ride to see available cars</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ride History -->
+      <div class="dashboard-card history-card glass-card">
+        <div class="card-header-flex">
+          <div class="card-icon"><i class="fas fa-history"></i></div>
+          <h3>Your Ride History</h3>
+          <span class="count-badge" style="background: #b13a3a;">Recent</span>
+        </div>
+        <div class="card-body">
+          <div id="rideHistory">
+            <p class="text-muted">No rides yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/customer.js"></script>
+</body>
+</html>
